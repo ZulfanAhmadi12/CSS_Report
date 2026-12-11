@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Logs
+log/
+*.log
+
+# Output laporan (dihasilkan cssReport.js)
+score_*.csv
+score_agg_uka_*.csv
+flagged_saran_*.csv
+saran_pivot_*.csv
+jawaban_saran_pivot_*.csv
+*__mismatch_*.csv
+*_corrected.csv
+# *_final.csv
+
+# Arsip & skrip lama (bukan bagian runtime cssReport.js)
+archive/
+checkDupes.js
+mergeMonthly.js
+queryViaPgAdmin.js
+check_uka_vs_survey_region.py
+sync_uka_name_from_score_to_saran_pivot.py
+caranya.txt
+
+# Data input (data pegawai & master cabang): berisi data pribadi/internal,
+# dibagikan lewat shared drive, bukan lewat git
+data_pegawai_*
+mst_dwh_branch.txt
+data-*.csv
+
+# Cursor debug logs
+.cursor/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Env lokal (jika nanti dipisah dari kredensial di script)
+.env
+.env.*
+!.env.example
