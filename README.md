@@ -2,7 +2,9 @@
 
 Proyek untuk mengekstrak dan menggabungkan data survey **CSS** (Customer Satisfaction Survey) dari **pgAdmin (PostgreSQL)** dan **ClickHouse**, lalu mengekspor ke CSV untuk laporan.
 
-Script utama saat ini adalah **`cssReport.js`** — satu perintah menghasilkan file **score**, **saran (flagged)**, dan **saran pivot** sekaligus. Script lama (`flagSaran.js`, `score.js`) ada di folder `archive/` dan tidak dipakai lagi.
+Script utama saat ini adalah **`cssReport.js`** — satu perintah menghasilkan file **score**, **saran (flagged)**, dan **saran pivot** sekaligus. Script lama (`flagSaran.js`, `score.js`) tidak dipakai lagi dan tidak termasuk di repositori.
+
+> 🚀 **Pengguna baru?** Ikuti [PANDUAN_PENGGUNA_BARU.md](PANDUAN_PENGGUNA_BARU.md) — langkah demi langkah dari `git clone` sampai mendapatkan file CSV data CSS, termasuk solusi error yang umum.
 
 **Dokumentasi lengkap** (cara kerja, operasional multi-mesin/OS, checklist perhatian): lihat [DOKUMENTASI_cssReport.md](DOKUMENTASI_cssReport.md).
 
@@ -12,7 +14,12 @@ Script utama saat ini adalah **`cssReport.js`** — satu perintah menghasilkan f
 
 ### 1. Clone / salin proyek
 
-Ekstrak atau clone folder proyek (mis. `CSS_clickhouse`), lalu buka di editor (VS Code / Cursor).
+```powershell
+git clone https://github.com/ZulfanAhmadi12/CSS_Report.git
+cd CSS_Report
+```
+
+Repo bersifat private: akun GitHub Anda harus diundang sebagai collaborator terlebih dahulu.
 
 ### 2. Node.js dan dependensi
 
@@ -197,6 +204,8 @@ Untuk **run penuh** (abaikan skip, ambil semua dari sumber): set `IS_INCREMENTAL
 
 Jika setiap bulan Anda mengekstrak periode berbeda lalu ingin satu file gabungan, gunakan **`mergeMonthly.js`** setelah `cssReport.js`.
 
+> **Catatan:** `mergeMonthly.js` **tidak termasuk di repositori git** (skrip lama, di-`.gitignore`). Minta file-nya ke pemilik proyek jika butuh workflow ini. Untuk penggunaan biasa cukup `cssReport.js` dengan rentang `START_DATE`–`END_DATE` yang mencakup semua bulan.
+
 ### Ringkasan alur
 
 | Langkah | Perintah | Hasil |
@@ -236,6 +245,8 @@ node mergeMonthly.js <score|saran|pivot> <file_gabungan> <file_bulanan> [--archi
 
 ## Script tambahan (opsional)
 
+> Skrip di tabel ini **tidak termasuk di repositori git**; hanya tersedia di mesin pemilik proyek.
+
 | Script | Kapan dipakai |
 |--------|----------------|
 | `sync_uka_name_from_score_to_saran_pivot.py` | Menyamakan `uka_name` di pivot dari file score (jika perlu koreksi pasca-ekstraksi) |
@@ -262,10 +273,11 @@ python sync_uka_name_from_score_to_saran_pivot.py score_2025-01_to_2026-04.csv s
 ## Struktur folder (ringkas)
 
 ```
-CSS_clickhouse/
+CSS_Report/
 ├── cssReport.js              # Ekstraksi utama (score + saran + pivot + jawaban)
+├── PANDUAN_PENGGUNA_BARU.md  # Panduan clone → jalankan → ambil CSV
 ├── DOKUMENTASI_cssReport.md  # Dokumentasi cara kerja & operasional
-├── mergeMonthly.js           # Gabung CSV periode ke file konsolidasi
+├── mergeMonthly.js           # Gabung CSV periode (opsional, tidak di git)
 ├── .env.example              # Template kredensial (salin ke .env)
 ├── mst_dwh_branch.txt        # Master cabang (tidak di git)
 ├── data_pegawai_<DDMMYYYY>.txt # Snapshot pegawai bulanan (tidak di git)
